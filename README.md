@@ -9,6 +9,9 @@ Select **Open Exhibition with sound** to start the five-minute artworks with
 their synchronized soundtracks.
 [About the exhibition](https://recentblockchain.github.io/Bellefonte_Exhibition/1210-Demo_Code/about.html)
 describes the artworks and the data-to-sound-to-image system.
+[Methods and results](https://recentblockchain.github.io/Bellefonte_Exhibition/1210-Demo_Code/methods.html)
+documents the synthetic data, equations, parameters, generated results,
+limitations and references.
 
 The synthetic daily dataset is distributed as a compressed `.csv.gz` file to
 stay within GitHub's file size limit. The existing FastAPI template below is

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Idea, methodology and results | Mindaspace_BF</title>
+  <meta name="description" content="A detailed guide to the synthetic data, equations, music, images, results and limitations of Mindaspace_BF." />
+  <link rel="stylesheet" href="./styles.css?v=20261211-synchronized-exhibition" />
+  <style>
+    .guide{max-width:1120px;margin:auto;padding:48px 18px 80px}
+    .guide h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.04em;margin:10px 0}
+    .guide h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 14px}
+    .guide h3{margin:26px 0 8px;font-size:19px}
+    .guide section{margin-top:54px;scroll-margin-top:100px}
+    .guide p,.guide li{max-width:90ch}
+    .guide a:not(.btn){color:#9edcff;text-decoration:underline;text-underline-offset:3px}
+    .guide a:focus-visible,.top a:focus-visible{outline:2px solid #9edcff;outline-offset:3px}
+    .guide__eyebrow{color:#9edcff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+    .guide__lead{color:var(--muted);font-size:19px;max-width:75ch}
+    .guide__nav,.guide__flow,.guide__art{display:grid;gap:12px;padding:0;list-style:none}
+    .guide__nav{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin:24px 0}
+    .guide__nav a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+    .guide__flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .guide__flow li,.guide__card{padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}
+    .guide__flow strong{display:block;color:#9edcff;margin-bottom:6px}
+    .guide__art{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .guide figure{margin:18px 0}
+    .guide figure img{display:block;width:100%;height:auto;border-radius:12px}
+    .guide figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+    .guide__art figure{margin:0}.guide__art h3{margin:12px 0 4px}
+    .guide__table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:16px 0}
+    .guide table{width:100%;border-collapse:collapse;text-align:left}
+    .guide th,.guide td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    .guide th{color:#b6e4ff;background:rgba(255,255,255,.04)}
+    .guide tr:last-child td{border-bottom:0}
+    .guide pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--line);border-radius:12px;background:#0a101d;line-height:1.65}
+    .guide code{color:#d5e8ff}
+    .guide__notice{border-left:3px solid #f9c66c;padding:12px 16px;background:rgba(249,198,108,.07)}
+    .guide details{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+    .guide summary{cursor:pointer;font-weight:700;color:#c5e7ff}
+    .guide__refs li{margin-bottom:12px}
+    @media(max-width:850px){.guide__flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.guide__art,.guide__flow{grid-template-columns:1fr}.guide th,.guide td{padding:8px;font-size:14px}}
+    @media print{body{background:white;color:black}.top,.guide__nav,.guide__actions{display:none}.guide{padding:0}.guide section{margin-top:20px}.guide__card,.guide__flow li,.guide details{background:white;border-color:#aaa}.guide a:not(.btn),.guide th,.guide__eyebrow{color:#222}.guide pre{background:#eee;color:black}.guide code{color:black}.guide figcaption,.guide__lead{color:#333}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="./index.html">Mindaspace_BF</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./about.html">About</a>
+        <a href="./methods.html" aria-current="page">Methods and results</a>
+        <a href="./index.html#exhibition">Live exhibition</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide">
+    <div class="guide__eyebrow">Behavioral Expressionism · Technical guide</div>
+    <h1>From imagined data to sound and image</h1>
+    <p class="guide__lead">A plain-language guide to the idea, simulation, equations, parameters, generated artworks, measured results and scientific limits of this exhibition.</p>
+    <p class="guide__notice"><strong>Important:</strong> The published inputs are simulated, not measurements of actual people. The weights and thresholds below are design assumptions. This is an artistic demonstration, not a medical, diagnostic or validated predictive system.</p>
+    <div class="hero__cta guide__actions"><a class="btn btn--primary" href="./index.html#exhibition">Open the live exhibition</a><a class="btn" href="./about.html">Short exhibition description</a></div>
+    <nav aria-label="On this page">
+      <ul class="guide__nav">
+        <li><a href="#idea">Idea and approach</a></li><li><a href="#data">Data generation</a></li>
+        <li><a href="#equations">Equations</a></li><li><a href="#parameters">Parameters and fields</a></li>
+        <li><a href="#music">Sound and visuals</a></li><li><a href="#results">Results</a></li>
+        <li><a href="#discussion">Discussion and validation</a></li><li><a href="#reproduce">Reproduce</a></li>
+        <li><a href="#references">References</a></li>
+      </ul>
+    </nav>
+
+    <section id="idea">
+      <h2>1. Idea and approach</h2>
+      <p>Behavioral Expressionism turns patterns associated with stress into an audiovisual experience. The exhibition uses three synthetic signals—stress, cognitive load and burnout—as controls for music. The resulting musical notes then determine visual colour, strokes and nodes. This is a designed artistic translation, not a claim that one particular colour or sound has a universal psychological meaning. Sonification research describes a wider family of methods for representing data through sound <a href="#ref-sonification">[1]</a>.</p>
+      <ol class="guide__flow">
+        <li><strong>1 · Simulate</strong>Create a repeatable, fictional population and weekly signals.</li>
+        <li><strong>2 · Compose</strong>Scale three signals and generate timed notes using a composer-inspired ruleset.</li>
+        <li><strong>3 · Render</strong>Use those notes to synthesize audio and draw visual events.</li>
+        <li><strong>4 · Exhibit</strong>Combine audio and video and play three five-minute works.</li>
+      </ol>
+      <p>Each work follows the same mapping but uses a different visual reference and generative composition style. The relationship is <strong>data → composition → sound events → image</strong>. The renderer uses the composed note events, not a live microphone or an analysis of the outgoing audio waveform.</p>
+      <p><strong>Why synthetic data?</strong> It gives the artists a controllable example to build and share before a suitable real-world data feed is available. The program generates values from chosen distributions; it does not fit its model to actual participants. Synthetic does not automatically mean statistically representative or differentially private <a href="#ref-nist">[2]</a>.</p>
+    </section>
+
+    <section id="data">
+      <h2>2. How the exhibition data is generated</h2>
+      <p>The published pieces use the program's <code>twin</code> source with <code>SCORE_PARTICIPANT = None</code>: weekly averages across a fictional cohort. The saved source contains <strong>2,080 rows</strong>, one for each of 130 simulated participants in each of 16 weeks. A fixed seed, 42, makes the same pseudorandom process repeatable in a compatible software environment. The name “digital twin” is used by the code for this evolving simulation; it is not connected to or calibrated against a real person's changing state.</p>
+      <p>First the program assigns fictional background characteristics. Each participant receives a vulnerability value, social support and financial stress. Then, every week, the simulator marks exam and deadline periods, draws environmental and behavioural signals, calculates a load index and updates synthetic state values. Noise is added so the values are not all identical. Finally, the score builder averages each selected signal across participants for each week.</p>
+      <div class="guide__table"><table>
+        <thead><tr><th scope="col">Choice</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Population</td><td>120 students + 10 faculty</td><td>Fictional roles, not recruited people.</td></tr>
+          <tr><td>Time</td><td>16 weeks</td><td>One record per participant per week.</td></tr>
+          <tr><td>Exam / deadline weeks</td><td>4, 8, 12, 16 / 3, 4, 7, 8, 11, 12, 15, 16</td><td>Binary model inputs that alter the simulated signals.</td></tr>
+          <tr><td>Fixed traits</td><td>V ~ Beta(2, 4); F ~ Beta(1.5, 4); S ~ clip(Normal(0.6, 0.2), 0, 1)</td><td>V = vulnerability, F = financial stress, S = social support. Drawn once per participant.</td></tr>
+          <tr><td>Initial state</td><td>PHQ-like = Normal(5, 3); burnout = Normal(10, 4); previous CLI = 0.3</td><td>Starting values for the simulation's state updates, not questionnaire responses.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Here <code>Normal(mean, standard deviation)</code> denotes a random draw; <code>Beta(a, b)</code> is a distribution between 0 and 1; and <code>clip(x, low, high)</code> restricts a value to the stated interval. Coefficients and bounds are chosen for the simulation and are not estimates from a study.</p>
+
+      <details>
+        <summary>Weekly input-generation parameters</summary>
+        <p>In this table E is 1 in an exam week and 0 otherwise; D is 1 in a deadline week; V and S are the participant's fixed vulnerability and support. Each normal distribution is written as <code>N(mean, standard deviation)</code>. Every draw is clipped to the bounds shown. These are the actual simulator formulas before rounding the saved CSV.</p>
+        <div class="guide__table"><table><thead><tr><th scope="col">Generated input</th><th scope="col">Draw and bounds</th></tr></thead><tbody>
+          <tr><td>CO₂, ppm</td><td>N(750 + 200E + 100D, 120), 400–2,000</td></tr>
+          <tr><td>Noise, dB</td><td>50 + 12E + N(0, 8), 25–90</td></tr>
+          <tr><td>Light, lux</td><td>350 − 60D + N(0, 50), 100–700</td></tr>
+          <tr><td>Temperature, °C</td><td>N(22 + 1.5E, 2), 15–30</td></tr>
+          <tr><td>Humidity, %</td><td>N(48, 8), 25–75</td></tr>
+          <tr><td>VOC index</td><td>Gamma(shape 2, scale 8 + 4E), 0–100</td></tr>
+          <tr><td>Sleep, hours</td><td>N(7.2 − 1.5E − 0.8V, 0.8), 3–10</td></tr>
+          <tr><td>Screen, hours</td><td>N(5.5 + 2E + 1.5V, 1.2), 1–16</td></tr>
+          <tr><td>Mobility score</td><td>N(0.55 − 0.20E − 0.15V + 0.10S, 0.15), 0–1</td></tr>
+          <tr><td>Social interactions</td><td>N(4.5 − 1.5E + 2S − 1.5V, 1.2), 0–15</td></tr>
+          <tr><td>Steps, thousands</td><td>N(6.5 − 2E − 1.2V + 1.8S, 1.5), 0.5–15</td></tr>
+          <tr><td>Heart-rate variability, ms</td><td>N(45 − 12E − 10V + 5S, 8), 10–90</td></tr>
+        </tbody></table></div>
+        <p>HRV is saved and used in a separate classifier, but it does not directly enter the load equation below. The units are labels for simulated values, not readings from installed sensors.</p>
+      </details>
+    </section>
+
+    <section id="equations">
+      <h2>3. The equations, explained simply</h2>
+      <p>Write <code>c(x) = clip(x, 0, 1)</code>. First each input is put on an approximate 0–1 scale; then weighted sums combine the inputs. The following equations reproduce the formulas in <a href="./MindScape_AI_Unified.py">the source program</a>. They are project-specific rules, not established clinical equations.</p>
+      <h3>Environmental and behavioural loads</h3>
+      <pre><code>environment = 0.30 c((CO₂ − 400) / 1600) + 0.20 c(noise / 90)
+            + 0.15 c((700 − light) / 600) + 0.15 c(VOC / 100)
+            + 0.10 c((temperature − 15) / 15) + 0.10 c((60 − humidity) / 50)
+
+behaviour   = 0.30 c((10 − sleep) / 7) + 0.20 c(screen / 16)
+            + 0.20 (1 − mobility) + 0.15 c((15 − interactions) / 15)
+            + 0.15 c((15 − steps_thousands) / 14.5)
+
+CLI = c(0.45 environment + 0.45 behaviour + 0.10 V + 0.05 E + 0.03 D)</code></pre>
+      <p>For example, greater simulated screen time increases one term; greater mobility reduces another. The weights determine their influence. An exam or deadline adds to CLI before clipping. These choices do not establish that the same relationships hold for real people.</p>
+      <h3>Stress and evolving state</h3>
+      <pre><code>ΔP = 8 (CLI − previous_CLI) + Normal(0, 1.2)
+P  = clip(previous_P + 0.6 ΔP + 2V − 1.5S + 2F, 0, 27)
+ΔB = 15 (CLI − previous_CLI) + Normal(0, 2)
+B  = clip(previous_B + 0.5 ΔB + 5V − 3S + 3F, 0, 52)
+stress = clip(14 + 18CLI + 8V − 5S + 4F + 4E + Normal(0, 2), 0, 40)</code></pre>
+      <p><code>P</code> is the code's PHQ-like simulated state and <code>B</code> is its burnout score. P and B carry information from the preceding week; stress is recalculated from current values. P is <strong>not</strong> the result of administering the validated nine-item PHQ-9 questionnaire <a href="#ref-phq">[3]</a>.</p>
+      <p>The program also labels each simulated record “high” if P ≥ 15, B ≥ 35, or stress ≥ 30; otherwise “moderate” if P ≥ 10, B ≥ 22, or stress ≥ 20; otherwise “low.” These are internal display labels, not diagnoses or clinically validated risk thresholds.</p>
+      <h3>From weekly values to music controls</h3>
+      <pre><code>weekly_mean(w) = sum of the 130 values in week w / 130
+scaled(w) = clip((weekly_mean(w) − minimum_weekly_mean)
+                 / max(maximum_weekly_mean − minimum_weekly_mean, 0.000000001), 0, 1)
+seconds_per_week = 300 / 16 = 18.75
+section_control(t) = average of scaled values sampled every 0.5 s
+                     over the next 10 s, with the final week held at the end</code></pre>
+      <p>This scaling is performed separately for stress, CLI and burnout. It shows variation <em>within this simulated run</em>; it does not establish absolute low or high stress. Each new musical section receives the control values at its start. For an individual participant option, the code instead uses the cohort's 2nd and 98th percentiles for scaling; that option is not used in the published pieces.</p>
+    </section>
+
+    <section id="parameters">
+      <h2>4. Parameters and data dictionary</h2>
+      <p>The tables name the parameters that define the published simulation, the generated fields and the artwork. Values in the source are defaults; changing them and rerunning the program creates a different output. Internal drawing constants, colour palettes and the complete composer rules are available in <a href="./MindScape_AI_Unified.py">the source</a>.</p>
+      <div class="guide__table"><table><thead><tr><th scope="col">Program parameter</th><th scope="col">Published / default value</th><th scope="col">Purpose</th></tr></thead><tbody>
+        <tr><td><code>SEED</code></td><td>42</td><td>Reproducible simulation seed; artwork composers use 42, 43 and 44.</td></tr>
+        <tr><td><code>OUTPUT_DIR</code></td><td><code>mindscape_outputs</code></td><td>Destination for generated datasets, scores, audio, images and videos.</td></tr>
+        <tr><td><code>RUN_TWIN</code>, <code>RUN_DAILY</code>, <code>RUN_ART</code></td><td>True, True, True</td><td>Enable the simulation, optional second dataset and artwork stages.</td></tr>
+        <tr><td><code>PREVIEW</code></td><td>Off</td><td>Environment variable <code>MINDSCAPE_PREVIEW=1</code> selects a shorter, lower-resolution test.</td></tr>
+        <tr><td><code>SCORE_SOURCE</code> / <code>SCORE_PARTICIPANT</code></td><td>twin / None</td><td>Use the weekly twin dataset and its cohort means.</td></tr>
+        <tr><td><code>CONTROL_WINDOW</code></td><td>10 seconds</td><td>Look-ahead window used when computing a section's input controls.</td></tr>
+        <tr><td><code>PIECE_SECONDS</code>, <code>VIDEO_SIZE</code>, <code>VIDEO_FPS</code></td><td>300 s; 1920 × 1080; 24 fps</td><td>Full output. Preview uses 40 s, 640 × 360 and 12 fps.</td></tr>
+        <tr><td><code>AUDIO_RATE</code></td><td>44,100 samples/s</td><td>Sound sampling rate; generated WAVs are stereo.</td></tr>
+        <tr><td><code>SATURATION_FROM_AMPLITUDE</code></td><td>True</td><td>Allows note loudness to affect colour saturation where the renderer applies it.</td></tr>
+        <tr><td><code>RULES_DIR</code></td><td><code>config</code></td><td>Optional per-composer JSON can replace built-in rules if present.</td></tr>
+        <tr><td>Reverb: Rothko / Krasner / Pollock</td><td>0.32 / 0.12 / 0.28</td><td>Per-piece synthesized-audio reverberation amount.</td></tr>
+      </tbody></table></div>
+      <details>
+        <summary>All 31 fields in the saved weekly dataset</summary>
+        <div class="guide__table"><table><thead><tr><th scope="col">Fields</th><th scope="col">Meaning</th></tr></thead><tbody>
+          <tr><td><code>participant_id</code>, <code>role</code>, <code>department</code>, <code>year_level</code></td><td>Fictional identifier and randomly assigned background categories.</td></tr>
+          <tr><td><code>vulnerability</code>, <code>social_support</code>, <code>financial_stress</code></td><td>Fixed fictional traits V, S and F used in the equations.</td></tr>
+          <tr><td><code>week</code>, <code>exam_week</code>, <code>deadline_week</code></td><td>Week number and the two scheduled indicators.</td></tr>
+          <tr><td><code>co2_ppm</code>, <code>noise_db</code>, <code>light_lux</code>, <code>temp_c</code>, <code>humidity_pct</code>, <code>voc_index</code></td><td>Simulated environmental inputs: carbon dioxide, noise, light, temperature, humidity and volatile-organic-compound index.</td></tr>
+          <tr><td><code>sleep_hrs</code>, <code>screen_hrs</code>, <code>mobility_score</code>, <code>social_interactions</code>, <code>steps_k</code>, <code>hrv_ms</code></td><td>Simulated sleep, screen use, mobility, interaction count, thousands of steps and heart-rate variability.</td></tr>
+          <tr><td><code>env_load</code>, <code>beh_load</code>, <code>cli</code></td><td>Environmental load, behavioural load and their combined Cognitive Load Index.</td></tr>
+          <tr><td><code>phq9</code>, <code>burnout_score</code>, <code>stress_score</code>, <code>risk_tier</code></td><td>Generated state values and internal rule-based label; none is a real person's clinical result.</td></tr>
+          <tr><td><code>cli_3w_avg</code>, <code>phq9_3w_avg</code></td><td>Rolling three-week averages, using available weeks at the start.</td></tr>
+        </tbody></table></div>
+      </details>
+      <details>
+        <summary>Optional daily dataset and its model parameters</summary>
+        <p>The program can also generate a separate synthetic daily dataset: 1,000 fictional students × 365 days from 2024-01-01, with 365,000 saved rows and 37 fields. It is generated by the default program but <strong>is not the source of the published artwork</strong>. Set <code>SCORE_SOURCE = "daily"</code> and rerun to use it instead. Its alternative mappings are <code>Perceived_Stress → pitch</code>, <code>CENI → amplitude</code>, and <code>Burnout_Score → rhythm</code>.</p>
+        <p>These are simulated proxies, not survey responses or sensor observations. The daily fields and their meanings are:</p>
+        <div class="guide__table"><table><thead><tr><th scope="col">Saved fields</th><th scope="col">Meaning</th></tr></thead><tbody>
+          <tr><td><code>student_id</code>, <code>Observation_Date</code>, <code>month</code>, <code>dayofyear</code>, <code>Semester</code></td><td>Fictional ID, date and derived calendar categories.</td></tr>
+          <tr><td><code>Student_Type</code>, <code>Housing_Type</code>, <code>Academic_Level</code>, <code>Major_Category</code>, <code>Campus_Zone</code></td><td>Randomly assigned background and simulated daily location.</td></tr>
+          <tr><td><code>Exam_Period</code>, <code>ExamStress</code>, <code>Intervention_Status</code></td><td>Exam label, coded exam intensity (0, 0.7 or 1.2) and random intervention label.</td></tr>
+          <tr><td><code>Leq</code>, <code>Spike_Rate</code>, <code>LoudFraction</code></td><td>Simulated average sound level, sound-spike rate and loud-sound fraction.</td></tr>
+          <tr><td><code>Occupancy_Density</code>, <code>Notification_Rate</code>, <code>Context_Switch_Rate</code>, <code>Temperature_Deviation</code>, <code>CO2_Level</code></td><td>Simulated occupancy, interruptions, temperature difference and CO₂.</td></tr>
+          <tr><td><code>Sleep_Hours</code>, <code>Sleep_Regularity</code>, <code>Mobility_Entropy</code>, <code>Study_Fragmentation</code>, <code>Screen_Time</code>, <code>Interaction_Load</code></td><td>Simulated sleep duration and regularity, movement diversity, fragmented study, screen use and interaction intensity.</td></tr>
+          <tr><td><code>CENI</code>, <code>Burnout_Score</code>, <code>PHQ9</code>, <code>GAD7</code>, <code>Perceived_Stress</code>, <code>Academic_Performance</code></td><td>Calculated noise index and fictional outcome scores, not measurements or diagnoses.</td></tr>
+          <tr><td><code>CENI_lag1</code>, <code>Burnout_lag1</code>, <code>month_fe</code>, <code>Construction_Activity</code></td><td>Previous-day index and burnout, calendar-month factor, and simulated construction proxy for demonstration analyses.</td></tr>
+        </tbody></table></div>
+        <p>For the daily generator below, <code>X</code> is the coded exam intensity, <code>zL = z(Leq)</code>, and <code>J = Notification_Rate / 60 + Context_Switch_Rate / 30</code>. Zone adjustments depend on the randomly selected location. Each row shows the value before clipping to the bounds shown.</p>
+        <div class="guide__table"><table><thead><tr><th scope="col">Daily signal</th><th scope="col">Simulated value; bounds</th></tr></thead><tbody>
+          <tr><td>Leq</td><td>N(55, 8) + zone noise shift + 2.5X; 35–90</td></tr>
+          <tr><td>Spike_Rate</td><td>Gamma(2.2, 6) + 2X; 0–50</td></tr>
+          <tr><td>Occupancy_Density</td><td>N(0.6, 0.2) + zone occupancy shift + 0.12X; 0.05–1.5</td></tr>
+          <tr><td>Notification_Rate</td><td>N(22, 10) + 9X; 0–60</td></tr>
+          <tr><td>Context_Switch_Rate</td><td>N(10, 5) + zone interruption shift + 3X; 0–30</td></tr>
+          <tr><td>Temperature_Deviation</td><td>N(3, 2); 0–10</td></tr>
+          <tr><td>CO2_Level</td><td>N(800, 250) + 500(Occupancy_Density − 0.6); 400–2,000</td></tr>
+          <tr><td>LoudFraction</td><td>(Leq − 40) / 50 + N(0, 0.08); 0–1</td></tr>
+          <tr><td>Sleep_Hours</td><td>7.2 − 0.8zL − 0.6X + N(0, 0.9); 3–10</td></tr>
+          <tr><td>Sleep_Regularity</td><td>0.75 − 0.1X − 0.08zL + N(0, 0.08); 0–1</td></tr>
+          <tr><td>Mobility_Entropy</td><td>N(2.4, 1); 0–5</td></tr>
+          <tr><td>Study_Fragmentation</td><td>6 + 4J + 2X + N(0, 2); 0–20</td></tr>
+          <tr><td>Screen_Time</td><td>N(6.5, 2.5) + 0.8X; 0–14</td></tr>
+          <tr><td>Interaction_Load</td><td>N(45, 20) + 10X; 0–100</td></tr>
+        </tbody></table></div>
+        <pre><code>z(x) = (x − mean(x)) / standard_deviation(x)
+acoustic = 0.4 z(Leq) + 0.3 z(Spike_Rate) + 0.3 z(LoudFraction)
+interruptions = z(Notification_Rate) + z(Context_Switch_Rate)
+raw = 0.45 acoustic + 0.30 z(Occupancy_Density) + 0.25 interruptions
+CENI = 100 (raw − min(raw)) / (max(raw) − min(raw))
+Burnout = clip(10 + 0.35 CENI + 0.20 Screen_Time − 1.5 Sleep_Hours
+               + 6 ExamStress + Normal(0, 5), 0, 100)
+Perceived_Stress = clip(0.25 CENI + 0.15 Burnout + Normal(0, 3), 0, 40)</code></pre>
+        <pre><code>PHQ-like = clip(0.15 CENI + 0.25 Burnout − 4 Sleep_Regularity + Normal(0, 2), 0, 27)
+GAD-like = clip(0.18 CENI + 0.15 interruptions + Normal(0, 1.5), 0, 21)
+performance = clip(3.5 − 0.01 Burnout − 0.005 CENI
+                   + 0.08 Sleep_Hours + Normal(0, 0.2), 0, 4)</code></pre>
+        <p>For the daily input generator, student types are sampled with probabilities 0.7, 0.2 and 0.1; housing categories with 0.35, 0.25, 0.30 and 0.10; and intervention labels with 0.5, 0.2, 0.2 and 0.1. Exam-period days and the zone shifts are defined in <code>simulate_daily()</code> in the source. The intervention label is not an input to these generated outcomes; a separate demonstration trial draws its own randomized assignment. The missing-data demonstration masks 5% of numeric cells and compares mean, median and five-neighbour imputation. Those demonstration settings do not change the saved weekly exhibition input.</p>
+        <p>The code's PHQ-like and GAD-like daily fields are generated from formulas, not by administering PHQ-9 or GAD-7 questionnaires <a href="#ref-phq">[3]</a> <a href="#ref-gad">[4]</a>. The other defaults are <code>FE_STUDENTS=200</code>, <code>KNN_IMPUTE_ROWS=5000</code>, <code>ML_SAMPLE_ROWS=60000</code> (20,000 in preview), and <code>K_ANON=30</code>. They control demonstration analyses or map labels, not the current artistic mapping. The simulated fixed-effects, IV-style, cross-lag and trial examples are not evidence of real-world causality; the code notes that the IV-style second-stage standard errors are uncorrected.</p>
+      </details>
+      <h3>The three artistic controls</h3>
+      <div class="guide__table"><table><thead><tr><th scope="col">Input</th><th scope="col">Musical role</th><th scope="col">Visual role</th></tr></thead><tbody>
+        <tr><td><code>stress_score</code></td><td>Pitch and register</td><td>Colour and sometimes position or direction</td></tr>
+        <tr><td><code>cli</code></td><td>Amplitude, velocity and level</td><td>Line strength and, where applied, saturation</td></tr>
+        <tr><td><code>burnout_score</code></td><td>Rhythm, tempo, event density or layers</td><td>Number, size or density of nodes and intersections</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="music">
+      <h2>5. Music and visual methodology</h2>
+      <p>A composer-style module builds sections until the five-minute duration is filled. A section contains notes with an onset time, duration, pitch, velocity, instrument, stereo position and section gain. The generator writes a score CSV and a section log before synthesizing the WAV. The rules are generative interpretations, not recordings or compositions by the named composers.</p>
+      <div class="guide__table"><table><thead><tr><th scope="col">Work</th><th scope="col">Composition framework</th><th scope="col">Visual reference and result</th></tr></thead><tbody>
+        <tr><td>Rothko</td><td>Feldman-inspired: sparse cells and changing meters</td><td>Animated geometric heatmap mosaic; rectangular fields, grid lines and intersections</td></tr>
+        <tr><td>Krasner</td><td>Glass-inspired: repeated and additive figures</td><td>Geometric stained-glass lattice; coloured leaf-like shapes and bright outlines</td></tr>
+        <tr><td>Pollock</td><td>Cage-inspired: chance-selected section types</td><td>Fiery neural-network constellation; luminous nodes and connecting strokes</td></tr>
+      </tbody></table></div>
+      <p>The values in the controls are mapped linearly to each rule's configured range. For example, the Feldman-inspired rules map rhythm to 52–76 beats per minute and the Glass-inspired rules to 96–152; amplitude also adjusts note velocity and section level. The Cage-inspired rules select among different section types whose tempo and note distributions differ. These ranges are program settings, not measured physiological ranges.</p>
+      <details>
+        <summary>Musical-event parameters and sound-to-image calculations</summary>
+        <p><code>onset_s</code> is the note's start in seconds; <code>dur_s</code> its duration; <code>pitch</code> its MIDI-style pitch; <code>vel</code> its velocity (strength); <code>gain</code> its section-level multiplier; <code>voice</code> and <code>instrument</code> identify the part and timbre; <code>pan</code> places it in stereo; and <code>section</code> identifies the generated section. The section CSV records start, length, kind, tempo, level, source period, three control values, note count and an additional information field.</p>
+        <pre><code>frequency_hz = 440 × 2^((pitch − 69) / 12)
+sound_pitch = clip((pitch − pitch_2nd_percentile)
+                   / max(pitch_98th_percentile − pitch_2nd_percentile, ε), 0, 1)
+loudness = (velocity / 127)^1.2 × section_gain
+sound_amplitude = clip(loudness / max(loudness_98th_percentile, ε), 0, 1)
+sound_rate = clip(prior_note_onsets_in_previous_2_seconds
+                  / max(95th_percentile_of_that_count, 4), 0, 1)</code></pre>
+        <p>The code stores these final normalized values as <code>s_pitch</code>, <code>s_amp</code> and <code>s_rate</code>. For notes sharing an onset, the rate count follows score ordering. Each renderer applies the features differently: for example, louder notes can create thicker strokes, and faster event patterns can increase nodes. Note length, position, voice and seeded randomness also influence shape. They are artistic choices rather than a unique decoding of the source data.</p>
+      </details>
+      <details>
+        <summary>Composer-rule control ranges</summary>
+        <p>Each range below is the low-control to high-control range. Pitch-related <code>stress</code> is an alias of the scaled pitch input. MIDI velocity measures note strength; dB is a level setting; a register shift is in semitones. Where a rule says to round, the code converts the interpolated result to an integer. Other fixed preset values, chord choices and instrumentation are in <code>BUILTIN_RULES</code> in the source.</p>
+        <div class="guide__table"><table><thead><tr><th scope="col">Framework / control</th><th scope="col">Affected rule and range</th></tr></thead><tbody>
+          <tr><td>Feldman / pitch</td><td>Register shift −12 to 12; minimum chord gap 14 to 7.</td></tr>
+          <tr><td>Feldman / amplitude</td><td>Velocity lower bound 18–48, upper bound 26–74; level −5 to 0 dB.</td></tr>
+          <tr><td>Feldman / rhythm</td><td>Tempo 52–76 BPM; upper events-per-bar bound 1–4; density scale 0.6–1.5; silence probability 0.30–0.04.</td></tr>
+          <tr><td>Glass / pitch</td><td>Register shift −5 to 7; organ brightness 0.25–0.9.</td></tr>
+          <tr><td>Glass / amplitude</td><td>Velocity 38–92; level −7 to 0 dB.</td></tr>
+          <tr><td>Glass / rhythm</td><td>Tempo 96–152 BPM; layers 1–4.</td></tr>
+          <tr><td>Cage / number_piece</td><td>Rhythm sets players 2–5; amplitude sets velocity lower bound 16–40 and upper bound 34–72.</td></tr>
+          <tr><td>Cage / sonatas</td><td>Rhythm sets tempo 66–120; pitch sets range endpoints 30–54 and 72–100; amplitude sets velocity endpoints 24–56 and 48–100.</td></tr>
+          <tr><td>Cage / changes</td><td>Rhythm sets layers 1–4 and speed 0.7–2.2; pitch sets range endpoints 24–50 and 70–106; amplitude sets velocity endpoints 15–45 and 55–110.</td></tr>
+          <tr><td>Cage / ryoanji</td><td>Rhythm sets glide voices 1–3; pitch sets glide-range endpoints 43–60 and 62–84; amplitude sets velocity endpoints 24–40 and 42–76.</td></tr>
+          <tr><td>Cage / silence</td><td>Amplitude sets the upper velocity bound 20–44; the other section rules select duration and number of sounds.</td></tr>
+        </tbody></table></div>
+        <p>The section type names are labels for internal generative rules. A preset may contain additional parameters such as meters, voice ranges, probabilities, pattern lengths, instruments, pan, pitch collections and section-duration limits. They govern the details of composition rather than representing extra independent input data.</p>
+      </details>
+      <details>
+        <summary>Additional composer preset parameters: plain-language glossary</summary>
+        <p>These names describe rule settings, not additional stress-data columns. The exact nested lists, weights, instrument ranges and numeric defaults are defined in <code>BUILTIN_RULES</code> and <code>_POOL</code> in the <a href="./MindScape_AI_Unified.py">source program</a>. A JSON file in <code>config</code> can replace a preset.</p>
+        <div class="guide__table"><table><thead><tr><th scope="col">Setting names</th><th scope="col">What they control</th></tr></thead><tbody>
+          <tr><td><code>tempo_bpm</code>, <code>level_db</code>, <code>velocity</code>, <code>register_shift</code></td><td>Basic tempo, audio level, note strength and pitch-register adjustment. Some are changed by the control ranges above.</td></tr>
+          <tr><td><code>voices</code>, <code>pool</code>, <code>instrument</code>, <code>range</code>, <code>limits</code>, <code>pan</code>, <code>density</code>, <code>max_notes</code></td><td>Available instruments and parts, their pitch ranges or bounds, stereo placement and activity limits.</td></tr>
+          <tr><td><code>memory_size</code>, <code>silence_prob</code>, <code>recall_prob</code></td><td>Feldman-style memory capacity and probabilities of silence and recalling material.</td></tr>
+          <tr><td><code>meters</code>, <code>meter_weights</code>, <code>grids</code></td><td>Available rhythmic meters, their relative selection weights and note-time subdivisions.</td></tr>
+          <tr><td><code>cell_bars</code>, <code>events_per_bar</code>, <code>repeats</code>, <code>min_section_q</code>, <code>max_section_q</code></td><td>Feldman-style cell lengths, events, repetitions and section-length limits in quarter-note units.</td></tr>
+          <tr><td><code>field_size</code>, <code>field_root_bias</code>, <code>field_gap_prob</code>, <code>min_chord_gap</code>, <code>sustain_curve</code></td><td>Feldman-style pitch-field size, root preference, gaps, separation and note sustain.</td></tr>
+          <tr><td><code>mutation_prob</code>, <code>accumulate_prob</code>, <code>max_mutations</code>, <code>mutations</code></td><td>Probabilities, limits and relative weights for changing a repeated musical cell.</td></tr>
+          <tr><td><code>density_scale</code>, <code>layers</code>, <code>organ_brightness</code></td><td>Event density, number of musical layers and the Glass-style organ timbre setting.</td></tr>
+          <tr><td><code>key_follow_prob</code>, <code>figure_len</code>, <code>shapes</code>, <code>stage_repeats</code>, <code>additive_start</code></td><td>Glass-style key-following chance, figure lengths and shapes, repeated stages and additive starting length.</td></tr>
+          <tr><td><code>processes</code>, <code>bass_step_q</code>, <code>min_section_s</code>, <code>max_section_s</code>, <code>progressions</code></td><td>Glass-style figure-process weights, bass spacing, section-duration bounds and named chord sequences with tension settings.</td></tr>
+          <tr><td><code>preparation</code>, <code>persist_sections</code>, <code>affinity</code>, <code>stroke_response</code>, <code>personalities</code></td><td>Cage-style preparation choices, section persistence, selection-affinity coefficients, response settings and named section rule groups.</td></tr>
+          <tr><td><code>lengths</code>, <code>players</code>, <code>bracket_s</code>, <code>rest_prob</code>, <code>gap_s</code></td><td>Cage-style section durations, player count, timing brackets, chance of rests and available gaps.</td></tr>
+          <tr><td><code>proportions</code>, <code>max_seconds</code>, <code>gamut_range</code>, <code>gamut_size</code>, <code>rhythms</code>, <code>lh_prob</code>, <code>variation_weights</code></td><td>Sonata-style structural proportions, maximum length, pitch selection, rhythmic patterns, left-hand chance and variation weights.</td></tr>
+          <tr><td><code>speed</code>, <code>silence_share</code>, <code>durations</code></td><td>Changes-style speed multiplier, proportion of silence and available note lengths.</td></tr>
+          <tr><td><code>glide_voices</code>, <code>glide_instruments</code>, <code>glide_range</code>, <code>glide_s</code>, <code>pulse_s</code>, <code>pulse_pitch</code>, <code>pulse_velocity</code></td><td>Ryoanji-style gliding voices and instruments, pitch and duration ranges, and pulse timing, pitch and strength.</td></tr>
+          <tr><td><code>sounds</code>, <code>log_keys</code>, <code>mapping</code></td><td>Available sound counts in a silence section; fields selected for section logs; and the instructions connecting controls to rule ranges.</td></tr>
+        </tbody></table></div>
+      </details>
+      <p>The renderer draws each frame from the same score used to synthesize the audio, then FFmpeg combines frames and sound into MP4 and converts a WebM alternative. This shared timeline is how the exported sound and visuals remain synchronized.</p>
+    </section>
+
+    <section id="results">
+      <h2>6. Results from the published files</h2>
+      <p>The following numbers were calculated from the saved dataset, score CSVs, section logs and WAV files included with this exhibition. They describe this one seeded synthetic run; they are not results from human participants.</p>
+      <figure><img src="./mindscape_outputs/research_weekly_means.png" loading="lazy" width="1400" height="1008" alt="Three line charts of weekly synthetic cohort means for stress, cognitive load and burnout. Stress and load peak in configured exam weeks; burnout generally rises over time." /><figcaption>Figure 1. Weekly cohort means used as controls. Grey bands mark the four configured exam weeks. Each panel has its own vertical scale; compare patterns, not heights across panels.</figcaption></figure>
+      <div class="guide__table"><table><thead><tr><th scope="col">Measured output</th><th scope="col">Result</th><th scope="col">Interpretation</th></tr></thead><tbody>
+        <tr><td>Weekly source dataset</td><td>2,080 rows; 31 fields</td><td>130 fictional participants × 16 weeks.</td></tr>
+        <tr><td>Average stress / CLI in week 12</td><td>30.309 / 0.6196</td><td>Both are the largest weekly means in this saved run; week 12 is an exam and deadline week.</td></tr>
+        <tr><td>Average burnout in week 1 / 16</td><td>11.872 / 25.268</td><td>The generated state generally rises under this model's carry-forward rules; it is not an observed trend.</td></tr>
+        <tr><td>All three WAVs</td><td>300 seconds each; 44,100 Hz stereo</td><td>Each saved soundtrack covers five minutes.</td></tr>
+        <tr><td>All three MP4s</td><td>300 seconds each; 1920 × 1080; 24 fps</td><td>Each checked file contains H.264 video and AAC stereo audio.</td></tr>
+      </tbody></table></div>
+      <div class="guide__table"><table><thead><tr><th scope="col">Work</th><th scope="col">Notes in saved score</th><th scope="col">Generated sections</th><th scope="col">Section tempo range</th></tr></thead><tbody>
+        <tr><td>Rothko</td><td>1,054</td><td>16</td><td>52–76 BPM</td></tr>
+        <tr><td>Krasner</td><td>2,845</td><td>11</td><td>96–152 BPM</td></tr>
+        <tr><td>Pollock</td><td>786</td><td>8</td><td>60–116 BPM</td></tr>
+      </tbody></table></div>
+      <p>BPM is beats per minute. Counts are rows in each saved score and section file; they do not measure artistic quality or listener response.</p>
+      <details>
+        <summary>Weekly values behind Figure 1</summary>
+        <p>Means are recomputed from the saved weekly CSV and rounded for display.</p>
+        <div class="guide__table"><table><thead><tr><th scope="col">Week</th><th scope="col">Stress</th><th scope="col">CLI</th><th scope="col">Burnout</th></tr></thead><tbody>
+          <tr><td>1</td><td>22.162</td><td>0.4075</td><td>11.872</td></tr><tr><td>2</td><td>22.289</td><td>0.4069</td><td>12.639</td></tr>
+          <tr><td>3</td><td>23.152</td><td>0.4548</td><td>13.633</td></tr><tr><td>4</td><td>30.012</td><td>0.6171</td><td>15.620</td></tr>
+          <tr><td>5</td><td>22.087</td><td>0.4085</td><td>14.797</td></tr><tr><td>6</td><td>22.074</td><td>0.4059</td><td>15.597</td></tr>
+          <tr><td>7</td><td>23.087</td><td>0.4513</td><td>16.686</td></tr><tr><td>8</td><td>29.919</td><td>0.6173</td><td>18.816</td></tr>
+          <tr><td>9</td><td>22.217</td><td>0.4068</td><td>18.097</td></tr><tr><td>10</td><td>22.325</td><td>0.4036</td><td>18.851</td></tr>
+          <tr><td>11</td><td>22.867</td><td>0.4523</td><td>19.957</td></tr><tr><td>12</td><td>30.309</td><td>0.6196</td><td>21.933</td></tr>
+          <tr><td>13</td><td>21.970</td><td>0.4084</td><td>21.534</td></tr><tr><td>14</td><td>22.421</td><td>0.4094</td><td>22.324</td></tr>
+          <tr><td>15</td><td>23.267</td><td>0.4514</td><td>23.476</td></tr><tr><td>16</td><td>29.672</td><td>0.6135</td><td>25.268</td></tr>
+        </tbody></table></div>
+      </details>
+      <div class="guide__art">
+        <figure class="guide__card"><img src="./mindscape_outputs/research_rothko.jpg" loading="lazy" width="960" height="540" alt="Rothko-inspired output with vivid rectangular colour fields and fine white grid lines." /><figcaption><h3>Rothko</h3>Figure 2. A frame from the heat-mosaic piece.</figcaption></figure>
+        <figure class="guide__card"><img src="./mindscape_outputs/research_krasner.jpg" loading="lazy" width="960" height="540" alt="Krasner-inspired output with a multicoloured geometric stained-glass lattice." /><figcaption><h3>Krasner</h3>Figure 3. A frame from the stained-glass piece.</figcaption></figure>
+        <figure class="guide__card"><img src="./mindscape_outputs/research_pollock.jpg" loading="lazy" width="960" height="540" alt="Pollock-inspired output with glowing nodes and lines over a dark constellation." /><figcaption><h3>Pollock</h3>Figure 4. A frame from the constellation piece.</figcaption></figure>
+      </div>
+      <p>These are midpoint stills from the generated works. The moving versions and their soundtracks are on the <a href="./index.html#exhibition">separate exhibition page</a>; its downloads include the source data and score files.</p>
+    </section>
+
+    <section id="discussion">
+      <h2>7. Discussion, verification and limitations</h2>
+      <p>The exam-week peaks in Figure 1 are expected because the simulation explicitly adds exam-related terms to inputs and stress. Similarly, the burnout update carries the prior value forward. The figure therefore illustrates the <em>assumptions of the model</em>; it cannot demonstrate that real exam periods cause these effects. Krasner has more notes in this run because the composition rules and generated sections differ; that count is not evidence that any style is more effective.</p>
+      <div class="guide__table"><table><thead><tr><th scope="col">Check</th><th scope="col">What was checked</th><th scope="col">What remains unknown</th></tr></thead><tbody>
+        <tr><td>Data and controls</td><td>Row counts and weekly means were recomputed from the saved CSV. CLI reconstructed from rounded CSV inputs differed by at most 0.000362. Section controls matched recomputed weekly controls within 0.0005, reflecting logged rounding.</td><td>These checks do not prove the assumptions are realistic or validate all possible inputs.</td></tr>
+        <tr><td>Artifacts</td><td>Score and section rows were counted; WAV headers and the MP4 duration, video and audio streams were inspected.</td><td>No listener study or formal perceptual evaluation is reported.</td></tr>
+        <tr><td>Playback</td><td>The published exhibition was checked in Microsoft Edge, including a five-minute video starting with sound enabled.</td><td>Browser, audio-device and network compatibility can vary; the embedded VS Code preview may not support these video codecs.</td></tr>
+      </tbody></table></div>
+      <p><strong>Verification is not validation.</strong> Verification checks whether implementation follows a specification; validation asks whether a model adequately represents a real-world use. A count or a working video does not validate the simulated stress model <a href="#ref-asme">[5]</a>. There is no reported comparison with independent participant data, prospective clinical evaluation, privacy audit, or study of how audiences interpret the work.</p>
+      <p>The code also includes optional synthetic risk classification with participant-grouped train/test splitting. Such a split separates participant groups <a href="#ref-split">[6]</a>, but testing against labels generated from the same synthetic rules is not external validation. The separate daily analyses are illustrative and should not be read as clinical or causal conclusions.</p>
+      <h3>Conclusion and future work</h3>
+      <p>This version demonstrates an end-to-end, reproducible artistic pipeline: synthetic inputs produce musical scores, and the same events shape images and synchronized sound. A future real-data or two-way system would require appropriate consent and governance, independently justified mappings, model validation, privacy and security assessment, and evaluation with intended audiences. The current website plays pre-rendered files; it does not ingest live stress data or adapt the data in response to viewers.</p>
+    </section>
+
+    <section id="reproduce">
+      <h2>8. How to generate the data and works</h2>
+      <ol>
+        <li>Obtain a separate complete copy of the <a href="https://github.com/recentblockchain/Bellefonte_Exhibition">exhibition repository</a>, including its sibling <code>Image</code> folder. Work on a copy: the program writes into <code>mindscape_outputs</code> and can overwrite existing generated files.</li>
+        <li>From the copy's <code>1210-Demo_Code</code> directory, create a Python environment and install the listed dependencies. XGBoost is optional for the separate analysis. The commands below are for Windows and install packages only in the new environment.</li>
+        <li>Run the last command below. The full pipeline includes computationally intensive analyses and video rendering. The source's configuration section sets the seed, dataset choice and render size.</li>
+        <li>Open the generated CSV, section and score files in <code>mindscape_outputs</code>. The program also produces WAV, MP4, WebM and still images when FFmpeg is available. The repository's daily CSV is compressed as <code>.csv.gz</code> for distribution.</li>
+      </ol>
+      <pre><code>py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install numpy pandas scipy scikit-learn statsmodels matplotlib seaborn pillow imageio tabulate imageio-ffmpeg
+.\.venv\Scripts\python.exe MindScape_AI_Unified.py</code></pre>
+      <p>For a short test, set <code>MINDSCAPE_PREVIEW=1</code> before running: the code uses 40-second, lower-resolution pieces in preview mode. The installation files use the full five-minute configuration. Exact binary results can differ with software versions and encoders.</p>
+    </section>
+
+    <section id="references">
+      <h2>9. References and source material</h2>
+      <p>These sources were checked for their stated subject. They provide background; none independently validates the exhibition's data generator, artistic mappings or clinical use.</p>
+      <ol class="guide__refs">
+        <li id="ref-sonification">Enge K, Rind A, Iber M, Höldrich R, Aigner W. “Towards a unified terminology for sonification and visualization.” <em>Personal and Ubiquitous Computing</em>, 2023. <a href="https://doi.org/10.1007/s00779-023-01720-5">doi:10.1007/s00779-023-01720-5</a>. Background on audio-visual data representation.</li>
+        <li id="ref-nist">Near J, Darais D. “Differentially Private Synthetic Data.” NIST, 2021. <a href="https://www.nist.gov/blogs/cybersecurity-insights/differentially-private-synthetic-data">NIST article</a>. Explains why synthetic data does not automatically provide a formal privacy guarantee.</li>
+        <li id="ref-phq">Kroenke K, Spitzer RL, Williams JBW. “The PHQ-9: Validity of a Brief Depression Severity Measure.” <em>Journal of General Internal Medicine</em>, 2001. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1495268/">doi:10.1046/j.1525-1497.2001.016009606.x</a>. Describes the actual questionnaire, not the simulated field in this project.</li>
+        <li id="ref-gad">Spitzer RL, Kroenke K, Williams JBW, Löwe B. “A Brief Measure for Assessing Generalized Anxiety Disorder: The GAD-7.” <em>Archives of Internal Medicine</em>, 2006. <a href="https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/410326">doi:10.1001/archinte.166.10.1092</a>. Describes the actual seven-item measure, not the simulated field.</li>
+        <li id="ref-asme">ASME. “Verification, Validation and Uncertainty Quantification.” <a href="https://www.asme.org/codes-standards/publications-information/verification-validation-uncertainty">ASME overview</a>. Background on distinguishing verification from real-world validation.</li>
+        <li id="ref-split">scikit-learn. “GroupShuffleSplit.” <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupShuffleSplit.html">Official documentation</a>. Defines the group-based splitting approach used by the optional classifier.</li>
+      </ol>
+      <p>Project evidence: <a href="./MindScape_AI_Unified.py">simulation and renderer source</a>, <a href="./mindscape_outputs/mindscape_twin_dataset.csv">weekly source dataset</a>, and the linked scores and section logs on the <a href="./index.html#data">exhibition page</a>.</p>
+      <div class="hero__cta guide__actions"><a class="btn btn--primary" href="./index.html#exhibition">Open the live exhibition</a></div>
+    </section>
+  </main>
+</body>
+</html>
