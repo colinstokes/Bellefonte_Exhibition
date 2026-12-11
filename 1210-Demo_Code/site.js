@@ -12,20 +12,6 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
-function card({ title, file }) {
-  const src = `${ASSET_BASE}/${file}`;
-  const img = el("img", { loading: "lazy", src, alt: title });
-  const links = el("div", { class: "card__links" }, [
-    el("a", { href: src, target: "_blank", rel: "noreferrer" }, [document.createTextNode("Open")]),
-    el("a", { href: src, download: "" }, [document.createTextNode("Download")]),
-  ]);
-  const caption = el("figcaption", {}, [
-    el("div", { class: "card__title" }, [document.createTextNode(title)]),
-    links,
-  ]);
-  return el("figure", { class: "card" }, [img, caption]);
-}
-
 function setVideoSources(video, mp4, onFailure) {
   const webm = mp4.replace(/\.mp4$/, ".webm");
   const fallback = el("source", { src: `${ASSET_BASE}/${webm}`, type: 'video/webm; codecs="vp8, vorbis"' });
@@ -100,21 +86,6 @@ function dl({ title, file }) {
     el("div", { class: "dl__meta" }, [document.createTextNode(file.endsWith(".gz") ? "CSV.GZ" : "CSV")]),
   ]);
 }
-
-const dashboardCards = [
-  { title: "Dashboard", file: "mindscape_dashboard.png" },
-  { title: "Animation", file: "mindscape_animation.gif" },
-  { title: "Heatmap", file: "mindscape_heatmap.png" },
-];
-
-const dailyCards = [
-  { title: "Campus Stress Map", file: "daily_campus_stress_map.png" },
-  { title: "CENI Distribution", file: "daily_ceni_distribution.png" },
-  { title: "CENI vs Burnout", file: "daily_ceni_vs_burnout.png" },
-  { title: "Monthly Stress", file: "daily_monthly_stress.png" },
-  { title: "Correlation Matrix", file: "daily_correlation_matrix.png" },
-  { title: "Zone Risk", file: "daily_zone_risk.png" },
-];
 
 const expressionism = [
   {
@@ -358,8 +329,6 @@ function initExhibition() {
 }
 
 // Mount
-document.getElementById("grid-dashboard")?.append(...dashboardCards.map(card));
-document.getElementById("grid-daily")?.append(...dailyCards.map(card));
 document.getElementById("stack-expressionism")?.append(...expressionism.map(panel));
 document.getElementById("downloads")?.append(...downloads.map(dl));
 document.addEventListener("play", (event) => {
