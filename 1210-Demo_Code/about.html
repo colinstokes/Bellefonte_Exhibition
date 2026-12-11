@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>About the exhibition | Mindaspace_BF</title>
+  <meta name="description" content="Explore the ideas, artworks, and data-to-sound-to-image system behind the Mindaspace_BF exhibition." />
+  <link rel="stylesheet" href="./styles.css?v=20261211-synchronized-exhibition" />
+  <style>
+    .about{max-width:1120px;margin:auto;padding:52px 18px 64px}
+    .about__intro{max-width:780px}
+    .about__eyebrow{color:var(--accent2);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+    .about h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.04em;margin:12px 0}
+    .about__lead{color:var(--muted);font-size:19px}
+    .about section{margin-top:42px}
+    .about h2{font-size:26px;margin:0 0 12px}
+    .about p{max-width:850px}
+    .about__steps,.about__pieces{display:grid;gap:12px;padding:0;list-style:none}
+    .about__steps{grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:step}
+    .about__pieces{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .about__steps li,.about__pieces li{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03)}
+    .about__steps li:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--accent2);font-size:13px;font-weight:700;margin-bottom:8px}
+    .about h3{margin:0 0 6px;font-size:17px}
+    .about li p{margin:0;color:var(--muted);font-size:14px}
+    .about__mapping{width:100%;border-collapse:collapse;text-align:left}
+    .about__mapping th,.about__mapping td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    .about__mapping th{color:var(--accent2);font-size:13px}
+    .about__note{padding:16px 18px;border-left:3px solid var(--accent2);background:rgba(56,189,248,.07)}
+    .about a:focus-visible,.top a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+    @media(max-width:800px){.about__steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.about__pieces{grid-template-columns:1fr}.about__mapping th,.about__mapping td{padding:8px 5px;font-size:14px}}
+    @media(max-width:380px){.about__steps{grid-template-columns:1fr}}
+    @media print{
+      @page{size:letter;margin:.4in}
+      body{background:white;color:black;font-size:9pt;line-height:1.25}.top,.about__actions{display:none}
+      .about{padding:0;max-width:none}.about section{margin-top:10px}.about h1{font-size:20pt;margin:4px 0}
+      .about h2{font-size:12pt;margin:0 0 4px}.about h3{font-size:9pt;margin:0 0 3px}
+      .about p{margin:3px 0 5px}.about__lead{font-size:11pt}.about__lead,.about li p,.about .muted{color:#333}
+      .about__steps,.about__pieces{gap:5px;margin:4px 0}
+      .about__steps li,.about__pieces li{border-color:#aaa;background:none;padding:6px;break-inside:avoid}
+      .about li p{font-size:9pt}.about__steps li:before{display:none}
+      .about__mapping th,.about__mapping td{padding:4px 6px;border-color:#aaa;font-size:9pt}
+      .about__mapping th{color:#333}.about__note{background:none;border-color:#555;padding:5px 8px}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top__inner">
+      <a class="brand" href="./index.html">Mindaspace_BF</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./about.html" aria-current="page">About the exhibition</a>
+        <a href="./index.html#exhibition">Live exhibition</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="about">
+    <div class="about__intro">
+      <div class="about__eyebrow">Behavioral Expressionism</div>
+      <h1>Mindaspace_BF</h1>
+      <p class="about__lead">An exhibition where synthetic stress data becomes music, and the music shapes colour, lines and nodes.</p>
+      <div class="hero__cta about__actions">
+        <a class="btn btn--primary" href="./index.html#exhibition">Open the live exhibition</a>
+      </div>
+    </div>
+
+    <section aria-labelledby="idea">
+      <h2 id="idea">The exhibition</h2>
+      <p>Mindaspace_BF explores Behavioral Expressionism: a way of translating patterns in human experience into audiovisual art. Three works draw on the visual languages of Rothko, Krasner and Pollock, alongside generative composition frameworks inspired by Feldman, Glass and Cage. Each work lasts five minutes and combines moving images with its own synchronized soundtrack.</p>
+    </section>
+
+    <section aria-labelledby="structure">
+      <h2 id="structure">System structure</h2>
+      <ol class="about__steps">
+        <li><h3>Data</h3><p>A synthetic digital-twin dataset provides stress, cognitive load and burnout values. The published works use aggregate values.</p></li>
+        <li><h3>Composition</h3><p>The values are scaled and passed to a composition framework, which generates timed musical notes and sections.</p></li>
+        <li><h3>Sound and image</h3><p>The notes produce synthesized audio. Their pitch, loudness and timing also guide visual events frame by frame.</p></li>
+        <li><h3>Exhibition</h3><p>Audio and images are rendered together as videos. The web player presents the finished works with playback and fullscreen controls.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="mapping">
+      <h2 id="mapping">From data to music to visual form</h2>
+      <table class="about__mapping">
+        <thead><tr><th scope="col">Data</th><th scope="col">Musical parameter</th><th scope="col">Visual element</th></tr></thead>
+        <tbody>
+          <tr><td>Stress score</td><td>Pitch</td><td>Colour</td></tr>
+          <tr><td>Cognitive Load Index (CLI)</td><td>Amplitude / loudness</td><td>Line strokes and colour intensity</td></tr>
+          <tr><td>Burnout score</td><td>Rhythm / note density</td><td>Nodes and intersections</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">These are artistic mappings, not clinical measurements or diagnoses.</p>
+    </section>
+
+    <section aria-labelledby="works">
+      <h2 id="works">The three works</h2>
+      <ul class="about__pieces">
+        <li><h3>Rothko</h3><p>Colour fields and a geometric heatmap mosaic meet a Feldman-inspired composition.</p></li>
+        <li><h3>Krasner</h3><p>A stained-glass lattice of coloured forms accompanies a Glass-inspired composition.</p></li>
+        <li><h3>Pollock</h3><p>A fiery constellation of lines and nodes responds to a Cage-inspired composition.</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="visit">
+      <h2 id="visit">How to experience it</h2>
+      <p>Open the live exhibition, then press play to begin with sound. Choose a work, use fullscreen for the installation view, and leave automatic progression on to continue after each five-minute piece. MP4 and WebM versions, scores and datasets are available on the exhibition page.</p>
+      <p class="about__note"><strong>Current system:</strong> The published works are pre-rendered from synthetic data, not generated from a live data feed. Sound and visuals share the same composed events; real-time, two-way interaction is a future possibility, not a feature of this version.</p>
+      <div class="hero__cta about__actions"><a class="btn btn--primary" href="./index.html#exhibition">Open the live exhibition</a></div>
+    </section>
+  </main>
+</body>
+</html>

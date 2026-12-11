@@ -7,6 +7,8 @@ locally, run `python -m http.server 8000 --directory 1210-Demo_Code` and open
 [Open Mindaspace_BF on GitHub Pages](https://recentblockchain.github.io/Bellefonte_Exhibition/1210-Demo_Code/).
 Select **Open Exhibition with sound** to start the five-minute artworks with
 their synchronized soundtracks.
+[About the exhibition](https://recentblockchain.github.io/Bellefonte_Exhibition/1210-Demo_Code/about.html)
+describes the artworks and the data-to-sound-to-image system.
 
 The synthetic daily dataset is distributed as a compressed `.csv.gz` file to
 stay within GitHub's file size limit. The existing FastAPI template below is
