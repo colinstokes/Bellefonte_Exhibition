@@ -4,6 +4,10 @@ The exhibition and its generated media are in `1210-Demo_Code/`. To view it
 locally, run `python -m http.server 8000 --directory 1210-Demo_Code` and open
 `http://localhost:8000` in a browser with video playback support.
 
+[Open Mindaspace_BF on GitHub Pages](https://recentblockchain.github.io/Bellefonte_Exhibition/1210-Demo_Code/).
+Select **Open Exhibition with sound** to start the five-minute artworks with
+their synchronized soundtracks.
+
 The synthetic daily dataset is distributed as a compressed `.csv.gz` file to
 stay within GitHub's file size limit. The existing FastAPI template below is
 unchanged and does not serve the exhibition.
