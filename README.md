@@ -1,3 +1,13 @@
+# MindScape exhibition
+
+The exhibition and its generated media are in `1210-Demo_Code/`. To view it
+locally, run `python -m http.server 8000 --directory 1210-Demo_Code` and open
+`http://localhost:8000` in a browser with video playback support.
+
+The synthetic daily dataset is distributed as a compressed `.csv.gz` file to
+stay within GitHub's file size limit. The existing FastAPI template below is
+unchanged and does not serve the exhibition.
+
 # Deploy FastAPI on Render
 
 Use this repo as a template to deploy a Python [FastAPI](https://fastapi.tiangolo.com) service on Render.

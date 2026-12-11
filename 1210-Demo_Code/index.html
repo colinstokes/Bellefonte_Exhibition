@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>MindScape</title>
+  <meta name="description" content="MindScape AI — unified simulation outputs and Behavioral Expressionism." />
+  <link rel="stylesheet" href="./styles.css?v=20261211-synchronized-exhibition" />
+</head>
+<body>
+  <header class="top" id="home">
+    <div class="top__inner">
+      <a class="brand" href="#home">MindScape</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#exhibition">Exhibition</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#daily">Daily Panel</a>
+        <a href="#expressionism">Expressionism</a>
+        <a href="#data">Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero__inner">
+        <h1 class="hero__title">MindScape AI</h1>
+        <p class="hero__subtitle">Unified simulation outputs + Behavioral Expressionism</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" id="open-exhibition" href="#exhibition">Open Exhibition with sound</a>
+          <a class="btn" href="#expressionism">View Videos</a>
+        </div>
+        <p class="hero__note">Served from <code>mindscape_outputs/</code> in this folder.</p>
+      </div>
+    </section>
+
+    <section id="exhibition" class="section section--flush">
+      <div class="section__inner">
+        <div class="exhibit">
+          <div class="exhibit__stage" role="region" aria-label="Exhibition artwork">
+            <video id="exhibit-video" class="exhibit__video" playsinline preload="metadata" aria-label="Exhibition artwork and soundtrack"></video>
+
+            <div class="exhibit__meta">
+              <div class="exhibit__count" id="exhibit-count">1 / 1</div>
+              <div class="exhibit__series" id="exhibit-series">MINDSCAPE · EXHIBITION</div>
+            </div>
+
+            <div class="exhibit__mapping" id="exhibit-mapping" hidden>
+              <span>Stress → Pitch → Colour</span>
+              <span>CLI/CENI → Amplitude → Lines</span>
+              <span>Burnout → Rhythm → Nodes</span>
+            </div>
+
+            <div class="exhibit__caption">
+              <div class="exhibit__label">NOW EXHIBITING</div>
+              <h2 class="exhibit__title" id="exhibit-title">—</h2>
+              <p class="exhibit__sub" id="exhibit-subtitle">—</p>
+            </div>
+
+            <div class="exhibit__controls" aria-label="Exhibition controls">
+              <button class="iconbtn" id="exhibit-prev" type="button" aria-label="Previous artwork">‹‹</button>
+              <button class="iconbtn" id="exhibit-toggle" type="button" aria-label="Play with sound">▶</button>
+              <button class="iconbtn" id="exhibit-next" type="button" aria-label="Next artwork">››</button>
+              <button class="iconbtn" id="exhibit-mute" type="button" aria-label="Mute sound">Sound on</button>
+              <button class="iconbtn" id="exhibit-fullscreen" type="button" aria-label="View fullscreen">⛶</button>
+              <div class="exhibit__timer" id="exhibit-timer">00:00 / 05:00</div>
+            </div>
+            <p class="exhibit__status" id="exhibit-status" role="status">Press play to start the artwork with sound.</p>
+          </div>
+
+          <aside class="exhibit__side" aria-label="Exhibition playlist">
+            <div class="sidehead">
+              <div class="sidehead__kicker">SPECIAL EXHIBITION GALLERY</div>
+              <div class="sidehead__title">The experience</div>
+              <p class="muted">Synthetic stress data → composition → sound-shaped visuals</p>
+            </div>
+
+            <div class="playlist" id="exhibit-playlist" role="listbox" aria-label="Select artwork"></div>
+
+            <div class="autoplay">
+              <div class="autoplay__row">
+                <label class="autoplay__label" for="exhibit-auto">Play next artwork automatically</label>
+                <label class="switch">
+                  <input id="exhibit-auto" type="checkbox" checked aria-label="Play next artwork automatically" />
+                  <span class="switch__ui"></span>
+                </label>
+              </div>
+              <div class="muted" style="margin-top:10px;font-size:13px">Each artwork plays for five minutes with its synchronized soundtrack. You can select an artwork or skip manually.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section__inner">
+        <h2>Semester Digital Twin</h2>
+        <p class="muted">130 participants × 16 weeks — Cognitive Load Index, risk tiers, dashboard, GIF.</p>
+        <div class="grid" id="grid-dashboard"></div>
+      </div>
+    </section>
+
+    <section id="daily" class="section">
+      <div class="section__inner">
+        <h2>Daily Campus Panel</h2>
+        <p class="muted">1,000 students × 365 days — CENI, stress maps, and correlations.</p>
+        <div class="grid" id="grid-daily"></div>
+      </div>
+    </section>
+
+    <section id="expressionism" class="section">
+      <div class="section__inner">
+        <h2>Behavioral Expressionism</h2>
+        <p class="muted">Synthetic stress data shapes the composition's pitch, amplitude and rhythm; those musical events shape the visuals. MP4 and WebM videos contain synchronized soundtracks. The separate WAV is available to download.</p>
+        <div class="stack" id="stack-expressionism"></div>
+      </div>
+    </section>
+
+    <section id="data" class="section">
+      <div class="section__inner">
+        <h2>Downloads</h2>
+        <p class="muted">Datasets and derived tables generated by the run.</p>
+        <div class="downloads" id="downloads"></div>
+
+        <div class="hint">
+          <div class="hint__title">Local preview</div>
+          <div class="hint__body">Run <code>.\.venv\Scripts\python.exe -m http.server 8000</code> then open <code>http://localhost:8000</code>.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div>MindScape AI — artifacts in <code>mindscape_outputs/</code></div>
+      <div class="footer__links">
+        <a href="./MindScape_AI_Unified.ipynb">Notebook</a>
+        <a href="./MindScape_AI_Unified.py">Python</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js?v=20261211-compatible-video"></script>
+</body>
+</html>
