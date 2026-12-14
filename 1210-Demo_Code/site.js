@@ -162,18 +162,38 @@ const exhibitionAll = [
 //   so quiet passages come up) -> limiter (catches any remaining peaks)
 // using the browser's Web Audio API.
 //
-// Compare with the untreated sound by adding ?audio=raw to the page address.
-// ---------------------------------------------------------------------------
-// Measured on the three soundtracks (400 ms loudness, 10th-99th percentile):
-//   Rothko 28 -> 16 dB, Krasner 22 -> 9 dB, Pollock 22 -> 12 dB of spread;
-//   typical level rises ~10 dB; peaks stay at or below -1.4 dBFS.
-// Gentler: lower ratio or raise threshold. Louder overall: raise outputDb.
-const LOUDNESS = {
-  compressor: { threshold: -40, knee: 15, ratio: 2.5, attack: 0.08, release: 0.8 },
-  makeupDb: 0,
-  limiter: { threshold: -6, knee: 0, ratio: 20, attack: 0.002, release: 0.15 },
-  outputDb: 0,
+// Choose the strength with the page address:
+//   ?audio=light (default)   ?audio=medium   ?audio=strong   ?audio=raw (untreated)
+// e.g. index.html?audio=medium#exhibition
+//
+// Measured on the three soundtracks (400 ms loudness). "Spread" = 10th to 99th
+// percentile, originally Rothko 28 / Krasner 22 / Pollock 22 dB. "Contour" =
+// how much of each loudness rise and fall survives (1.0 = untouched), which
+// matters where the visuals follow amplitude.
+//   light : spread 24 / 15 / 16 dB, contour 0.91 / 0.71 / 0.84, typical level +5-6 dB
+//   medium: spread 21 / 13 / 14 dB, contour 0.83 / 0.60 / 0.75, typical level +6-7 dB
+//   strong: spread 16 /  9 / 12 dB, contour 0.69 / 0.42 / 0.62, typical level +10 dB
+// All keep peaks at or below -1 dBFS. Gentler: lower ratio or raise threshold.
+const LIMITER = { threshold: -3, knee: 0, ratio: 20, attack: 0.002, release: 0.15 };
+const LOUDNESS_PRESETS = {
+  light: {
+    compressor: { threshold: -30, knee: 12, ratio: 1.6, attack: 0.05, release: 0.5 },
+    makeupDb: 0, limiter: LIMITER, outputDb: 0,
+  },
+  medium: {
+    compressor: { threshold: -34, knee: 12, ratio: 1.8, attack: 0.05, release: 0.5 },
+    makeupDb: 0, limiter: LIMITER, outputDb: 0,
+  },
+  strong: {
+    compressor: { threshold: -40, knee: 15, ratio: 2.5, attack: 0.08, release: 0.8 },
+    makeupDb: 0, limiter: { ...LIMITER, threshold: -6 }, outputDb: 0,
+  },
 };
+const AUDIO_MODE = (() => {
+  const asked = new URLSearchParams(location.search).get("audio");
+  return asked === "raw" || asked in LOUDNESS_PRESETS ? asked : "light";
+})();
+const LOUDNESS = LOUDNESS_PRESETS[AUDIO_MODE] || LOUDNESS_PRESETS.light;
 
 function buildLoudnessChain(ctx, settings = LOUDNESS) {
   const comp = ctx.createDynamicsCompressor();
@@ -198,7 +218,7 @@ function buildLoudnessChain(ctx, settings = LOUDNESS) {
 }
 
 const gallerySound = (() => {
-  const bypass = new URLSearchParams(location.search).get("audio") === "raw";
+  const bypass = AUDIO_MODE === "raw";
   const Ctx = window.AudioContext || window.webkitAudioContext;
   const sources = new WeakMap();
   let ctx = null;
@@ -236,6 +256,7 @@ const gallerySound = (() => {
   return {
     attach,
     get bypassed() { return bypass; },
+    get mode() { return AUDIO_MODE; },
     get state() { return ctx ? ctx.state : "not started"; },   // for checking in the console
   };
 })();
